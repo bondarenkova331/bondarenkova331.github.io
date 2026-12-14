@@ -31,6 +31,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px}
 .brand{display:flex;align-items:center;gap:10px;font:700 19px "Inter Tight",Inter,sans-serif}
 .brand img{width:30px;height:30px;border-radius:7px}
+.right{display:flex;align-items:center;gap:8px}
+.lang{font-size:13px;color:var(--soft);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 13px;transition:border-color .2s cubic-bezier(.33,1,.68,1)}
+.lang:hover{border-color:#76695E}
 .badge{font-size:13px;color:var(--clay);border:1px solid rgba(227,160,123,.4);border-radius:999px;padding:5px 13px;white-space:nowrap}
 
 .hero{padding-top:52px;text-align:center}
@@ -97,7 +100,7 @@ footer{margin-top:56px;padding-top:22px;padding-bottom:40px;text-align:center;fo
 
 <div class="top">
   <div class="brand"><img src="../assets/icon.png" alt="">SYRO</div>
-  <div class="badge">Бета 0.9</div>
+  <div class="right"><a class="lang" href="en/" lang="en">English</a><div class="badge">Бета 0.9</div></div>
 </div>
 
 <main>

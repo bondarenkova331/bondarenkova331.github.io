@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SYRO — beta for testers</title>
+<meta name="description" content="A Mac app for DJs: tags your tracks, writes tracklists and helps you build a mix.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SYRO — beta for testers">
+<meta property="og:description" content="Sorts your music for you. For DJs on Mac.">
+<meta property="og:image" content="https://bondarenkova331.github.io/assets/library.jpg">
+<meta name="theme-color" content="#151311">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#151311;--card:#1D1A17;--line:#312C28;--text:#EDE7DF;--soft:#C9C1B7;--muted:#A39B91;--clay:#E3A07B;--ink:#1A120D}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(900px 560px at 50% -80px,rgba(227,160,123,.18),transparent 70%) no-repeat,var(--bg);color:var(--text);font:400 18px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:hidden}
+main,footer,.top{max-width:620px;margin:0 auto;padding-left:22px;padding-right:22px}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;margin:0;letter-spacing:-.025em;text-wrap:balance}
+h1{font-weight:700;font-size:clamp(38px,8vw,56px);line-height:1.05}
+h2{font-weight:600;font-size:26px;line-height:1.2}
+p{margin:0}
+a{color:var(--clay)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px "Inter Tight",Inter,sans-serif}
+.brand img{width:30px;height:30px;border-radius:7px}
+.right{display:flex;align-items:center;gap:8px}
+.lang{font-size:13px;color:var(--soft);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 13px;transition:border-color .2s cubic-bezier(.33,1,.68,1)}
+.lang:hover{border-color:#76695E}
+.badge{font-size:13px;color:var(--clay);border:1px solid rgba(227,160,123,.4);border-radius:999px;padding:5px 13px;white-space:nowrap}
+
+.hero{padding-top:52px;text-align:center}
+.lead{color:var(--soft);margin-top:18px;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;font:600 17px Inter,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;background:transparent;color:var(--text);transition:transform .2s cubic-bezier(.33,1,.68,1),background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-clay{background:var(--clay);color:var(--ink)}
+.btn-clay:hover{background:#EDB290}
+.btn-ghost{border-color:#453D36}
+.btn-ghost:hover{border-color:#76695E}
+.hero .btn{margin-top:28px}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+.phone{display:none;margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:15px;color:var(--soft)}
+.phone .btn{margin-top:10px;width:100%;min-height:46px;font-size:15px}
+
+figure{margin:40px auto 0;max-width:860px;padding:0 16px;animation:open .28s cubic-bezier(.33,1,.68,1)}
+figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #3A332E;box-shadow:0 30px 60px -28px rgba(0,0,0,.85)}
+
+section{margin-top:60px}
+.list{list-style:none;margin:18px 0 0;padding:0}
+.list li{padding:14px 0;border-top:1px solid var(--line);color:var(--soft)}
+.list b{color:var(--clay);font-weight:600}
+.more{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--muted)}
+
+.warn{border:1px solid rgba(227,160,123,.55);background:rgba(227,160,123,.09);border-radius:18px;padding:22px}
+.warn h2{color:var(--clay)}
+.warn p{margin-top:10px}
+.warn p+p{color:var(--muted);font-size:15.5px}
+
+details{margin-top:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:0 22px}
+summary{cursor:pointer;padding:18px 0;font-weight:600}
+summary span{font-weight:400;color:var(--muted)}
+details .body{padding-bottom:20px;color:var(--soft);font-size:16px}
+details[open] .body{animation:open .24s cubic-bezier(.33,1,.68,1)}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+details ol{margin:0;padding-left:20px}
+details li{padding:5px 0}
+details .body p{margin-top:14px}
+.cmd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+code{flex:1 1 240px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0F0E0D;border:1px solid var(--line);border-radius:10px;padding:10px 12px;word-break:break-all}
+.cmd .btn{min-height:44px;padding:0 18px;font-size:14px}
+
+.say{text-align:center}
+.say p{margin-top:10px;color:var(--soft)}
+.say .btn{margin-top:20px}
+.say .note{margin-top:10px}
+
+footer{margin-top:56px;padding-top:22px;padding-bottom:40px;text-align:center;font-size:14px;color:var(--muted)}
+
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity .28s cubic-bezier(.33,1,.68,1),transform .28s cubic-bezier(.33,1,.68,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){figure{animation:none}.js .rv{opacity:1;transform:none;transition:none}.btn{transition:none}details[open] .body{animation:none}}
+@media (max-width:600px){
+  .hero{padding-top:36px}
+  .hero .btn,.say .btn{width:100%}
+}
+@media (pointer:coarse) and (max-width:900px){
+  .phone{display:block}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand"><img src="../../assets/icon.png" alt="">SYRO</div>
+  <div class="right"><a class="lang" href="../" lang="ru">Русский</a><div class="badge">Beta 0.9</div></div>
+</div>
+
+<main>
+
+<div class="hero">
+  <h1>Sorts your music for you</h1>
+  <p class="lead">A Mac app for DJs. It tags your tracks, writes tracklists and helps you build a mix.</p>
+  <a class="btn btn-clay dl" href="https://www.dropbox.com/scl/fi/oqpjum4ycaiymk5n3ab8j/SYRO-0.9-beta.dmg?rlkey=7qp1dgbvoqnwi8bnwasc10h4u&amp;dl=1">Download for Mac · 315 MB</a>
+  <p class="note">Needs a Mac with M1 or newer and macOS 15+</p>
+  <div class="phone">
+    On your phone? Send the link to your Mac.
+    <button type="button" class="btn btn-ghost" id="share">Share the link</button>
+  </div>
+</div>
+
+<figure>
+  <img src="../../assets/library.jpg" width="2000" height="1412" alt="SYRO library: a list of tracks with tags">
+</figure>
+
+<section class="rv">
+  <h2>What it does</h2>
+  <ul class="list">
+    <li><b>Tags.</b> Listens to a track and marks its style, mood and when to play it. Tag about 40 yourself and it follows your lead.</li>
+    <li><b>Rekordbox.</b> Tags, cue points and playlists go both ways.</li>
+    <li><b>Tracklist.</b> Drop in a recorded mix and get the tracks with timestamps.</li>
+    <li><b>Mix.</b> Pick tracks and it blends them by tempo and key. Then tweak by hand.</li>
+  </ul>
+  <p class="more">Plus stems, cover art and upload to SoundCloud and Mixcloud.</p>
+</section>
+
+<section class="rv">
+  <div class="warn">
+    <h2>This is a rough beta</h2>
+    <p>Before the first write to Rekordbox, make a backup: File → Library → Backup Library.</p>
+    <p>I haven’t checked the written result inside Rekordbox yet. I haven’t run SYRO on anyone else’s Mac.</p>
+  </div>
+  <details>
+    <summary>How to install <span>— macOS will block it at first</span></summary>
+    <div class="body">
+      <ol>
+        <li><a class="dl" href="https://www.dropbox.com/scl/fi/oqpjum4ycaiymk5n3ab8j/SYRO-0.9-beta.dmg?rlkey=7qp1dgbvoqnwi8bnwasc10h4u&amp;dl=1">Download the file</a>, open it and drag SYRO to Applications.</li>
+        <li>Open SYRO. macOS will refuse — click Done.</li>
+        <li>System Settings → Privacy &amp; Security → Open Anyway (at the bottom) → your Mac password.</li>
+        <li>Open SYRO again → Open.</li>
+      </ol>
+      <p>Says “SYRO is damaged”? Paste this into Terminal and press Return:</p>
+      <div class="cmd"><code id="cmd">xattr -dr com.apple.quarantine /Applications/SYRO.app</code><button type="button" class="btn btn-ghost" id="copycmd">Copy</button></div>
+      <p>No tracks after setup? Pick a folder under Sources on the left (⌘5).</p>
+    </div>
+  </details>
+</section>
+
+<section class="say rv">
+  <h2>Something broken or annoying?</h2>
+  <p>In the app choose Help → Report a problem… and send me the file it puts on your Desktop. It includes the names of your tracks and folders.</p>
+  <a class="btn btn-ghost" href="https://t.me/bvamusic" target="_blank" rel="noopener">Message me on Telegram</a>
+  <p class="note">@bvamusic</p>
+</section>
+
+</main>
+
+<footer>SYRO · bva</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(list){list.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -5% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  }
+  function copy(text,btn){
+    var old=btn.textContent;
+    function done(t){btn.textContent=t;setTimeout(function(){btn.textContent=old},1800)}
+    if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){done('Copied')},function(){done('Select and copy')})}
+    else{done('Select and copy')}
+  }
+  document.getElementById('copycmd').addEventListener('click',function(){copy(document.getElementById('cmd').textContent,this)});
+  document.getElementById('share').addEventListener('click',function(){
+    var url=location.href.split('#')[0];
+    if(navigator.share){navigator.share({title:'SYRO — beta',url:url}).catch(function(){})}
+    else{copy(url,this)}
+  });
+})();
+</script>
+</body>
+</html>
